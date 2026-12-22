@@ -1,6 +1,9 @@
+import json
+
 import pytest
 
 GOOD_EVENT = {
+    "uid": "1",
     "ts": "2026-12-21T10:15:02+01:00",
     "host": "wsl-ubuntu",
     "username": "root",
@@ -16,7 +19,7 @@ def post(client, key, events):
 
 
 def test_events_are_stored_with_agent_name(client, app, agent_key):
-    response = post(client, agent_key, [GOOD_EVENT, GOOD_EVENT])
+    response = post(client, agent_key, [GOOD_EVENT, {**GOOD_EVENT, "uid": "2"}])
 
     assert response.status_code == 200
     assert response.json() == {"accepted": 2}
@@ -58,3 +61,11 @@ def test_plain_key_is_not_in_database(app, agent_key):
     with app.state.db.connect() as conn:
         row = conn.execute("SELECT * FROM agents").fetchone()
     assert agent_key not in tuple(row)
+
+
+
+
+def test_broken_unicode_is_422(client, agent_key):
+    body = json.dumps({"events": [{**GOOD_EVENT, "raw": "\ud800"}]})
+    response = client.post("/api/ingest", content=body, headers={"X-API-Key": agent_key})
+    assert response.status_code == 422

@@ -1,6 +1,8 @@
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from server.agents import AgentStore
@@ -22,6 +24,11 @@ def create_app(db_path=DEFAULT_DB_PATH):
     app = FastAPI(title="HomeSOC")
     app.state.db = db
     app.state.agents = agents
+    
+    @app.exception_handler(RequestValidationError)
+    def bad_data(request, exc):
+        errors = [{"where": ascii(e["loc"]), "msg": e["msg"]} for e in exc.errors()]
+        return JSONResponse({"detail": errors}, status_code=422)
 
     def current_agent(x_api_key: Annotated[str | None, Header()] = None):
         name = None
