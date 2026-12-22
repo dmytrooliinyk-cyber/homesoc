@@ -5,9 +5,9 @@ I'm a second year CS student in Łódź and I want to work in a SOC. In my
 repo I analyse PCAP files and write Suricata rules. Here I want to see the other
 side: how logs get into a SIEM and turn into alerts.
 
-Work in progress. Right now the server accepts events over HTTP, checks the
-agent's API key and saves them to SQLite. Next is an agent that reads auth.log
-from Ubuntu in WSL.
+Work in progress. Right now an agent in WSL reads auth.log, finds sshd and sudo
+events and sends them to the server. The server checks the agent's API key and
+saves events to SQLite. Next is an agent for the Windows Security log.
 
 ## Run
 
