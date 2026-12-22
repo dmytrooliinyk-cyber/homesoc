@@ -1,8 +1,43 @@
-from fastapi import FastAPI
+from typing import Annotated
 
-app = FastAPI(title="HomeSOC", version="0.1.0")
+from fastapi import Depends, FastAPI, Header, HTTPException
+from pydantic import BaseModel, ConfigDict, Field
+
+from server.agents import AgentStore
+from server.db import DEFAULT_DB_PATH, Database
+from server.models import EventIn
 
 
-@app.get("/health")
-def health() -> dict[str, str]:
-    return {"status": "ok"}
+class IngestRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    events: list[EventIn] = Field(min_length=1, max_length=500)
+
+
+def create_app(db_path=DEFAULT_DB_PATH):
+    db = Database(db_path)
+    db.init()
+    agents = AgentStore(db)
+    agents.init()
+
+    app = FastAPI(title="HomeSOC")
+    app.state.db = db
+    app.state.agents = agents
+
+    def current_agent(x_api_key: Annotated[str | None, Header()] = None):
+        name = None
+        if x_api_key:
+            name = agents.name_for_key(x_api_key)
+        if name is None:
+            raise HTTPException(401, "invalid or missing API key")
+        return name
+
+    @app.get("/health")
+    def health():
+        return {"status": "ok"}
+
+    @app.post("/api/ingest")
+    def ingest(body: IngestRequest, agent: Annotated[str, Depends(current_agent)]):
+        count = db.insert_events(agent, body.events)
+        return {"accepted": count}
+
+    return app
