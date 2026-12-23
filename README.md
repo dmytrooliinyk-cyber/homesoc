@@ -25,6 +25,17 @@ You need Python 3.12. Commands are for PowerShell.
 
 API docs are at http://127.0.0.1:8000/docs when the server is running.
 
+## Agents
+
+Each agent needs its own key in `HOMESOC_KEY`. By default the server only listens
+on localhost, so for WSL start it with `--host` and the IP of the WSL adapter.
+
+    python3 -m agent.linux --url http://SERVER_IP:8000
+    python -m agent.windows --url http://SERVER_IP:8000
+
+The Windows agent has to run as administrator, otherwise it can't open the
+Security log.
+
 ## Tests
 
     pytest
