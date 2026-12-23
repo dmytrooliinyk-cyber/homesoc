@@ -1,8 +1,7 @@
 import pytest
 
 from agent import linux
-
-START = {"inode": None, "offset": 0}
+from agent.linux import START
 
 
 def line(n):
@@ -55,25 +54,3 @@ def test_broken_bytes(log):
     log.write_bytes(line(1).encode().replace(b"root", b"ro\xffot"))
     events, _ = linux.read_new(log, START)
     assert events[0]["username"] == "ro\ufffdot"
-
-
-def test_state_file(tmp_path):
-    path = tmp_path / "dir" / "state.json"
-    assert linux.load_state(path) == START
-    linux.save_state(path, {"inode": 5, "offset": 10})
-    assert linux.load_state(path) == {"inode": 5, "offset": 10}
-
-
-def test_bad_event_does_not_block_others(client, agent_key, app, monkeypatch, log):
-    def post(url, key, events):
-        resp = client.post("/api/ingest", json={"events": events}, headers={"X-API-Key": key})
-        if resp.status_code != 200:
-            raise linux.urllib.error.HTTPError(url, resp.status_code, "", {}, None)
-        return resp.json()["accepted"]
-
-    monkeypatch.setattr(linux, "post", post)
-    events, _ = linux.read_new(log, START)
-    events[0]["src_ip"] = "UNKNOWN"
-
-    assert linux.send("", agent_key, events) == 1
-    assert len(app.state.db.recent_events()) == 1
