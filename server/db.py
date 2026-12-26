@@ -28,6 +28,8 @@ INSERT_EVENT = """
 INSERT OR IGNORE INTO events (uid, ts, received_at, agent, host, username, src_ip, event_type, raw)
 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
 """
+
+
 def to_utc_iso(dt):
     return dt.astimezone(UTC).isoformat(timespec="microseconds")
 
@@ -69,3 +71,36 @@ class Database:
         with self.connect() as conn:
             rows = conn.execute(sql, (limit,)).fetchall()
         return [dict(r) for r in rows]
+
+    def search_events(self, search):
+        where = []
+        params = []
+
+        if search.since:
+            where.append("ts >= ?")
+            params.append(to_utc_iso(search.since))
+        if search.until:
+            where.append("ts < ?")
+            params.append(to_utc_iso(search.until))
+        if search.host:
+            where.append("host = ? COLLATE NOCASE")
+            params.append(search.host)
+        if search.user:
+            where.append("username = ? COLLATE NOCASE")
+            params.append(search.user)
+        if search.ip:
+            where.append("src_ip = ?")
+            params.append(str(search.ip))
+        if search.event_type:
+            where.append("event_type = ?")
+            params.append(search.event_type)
+
+        sql = "FROM events"
+        if where:
+            sql += " WHERE " + " AND ".join(where)
+        page = " ORDER BY ts DESC, id DESC LIMIT ? OFFSET ?"
+
+        with self.connect() as conn:
+            total = conn.execute("SELECT COUNT(*) " + sql, params).fetchone()[0]
+            rows = conn.execute("SELECT * " + sql + page, [*params, search.limit, search.offset])
+            return total, [dict(r) for r in rows]

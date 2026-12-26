@@ -1,18 +1,33 @@
+import os
+import secrets
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from pydantic import BaseModel, ConfigDict, Field
 
 from server.agents import AgentStore
 from server.db import DEFAULT_DB_PATH, Database
-from server.models import EventIn
+from server.models import EventIn, EventSearch
+
+basic = HTTPBasic()
 
 
 class IngestRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     events: list[EventIn] = Field(min_length=1, max_length=500)
+
+
+def check_login(login: Annotated[HTTPBasicCredentials, Depends(basic)]):
+    password = os.getenv("HOMESOC_PASSWORD")
+    if not password:
+        raise HTTPException(503, "HOMESOC_PASSWORD is not set")
+
+    given = f"{login.username}:{login.password}".encode()
+    if not secrets.compare_digest(given, f"admin:{password}".encode()):
+        raise HTTPException(401, "wrong login", headers={"WWW-Authenticate": "Basic"})
 
 
 def create_app(db_path=DEFAULT_DB_PATH):
@@ -24,7 +39,7 @@ def create_app(db_path=DEFAULT_DB_PATH):
     app = FastAPI(title="HomeSOC")
     app.state.db = db
     app.state.agents = agents
-    
+
     @app.exception_handler(RequestValidationError)
     def bad_data(request, exc):
         errors = [{"where": ascii(e["loc"]), "msg": e["msg"]} for e in exc.errors()]
@@ -46,5 +61,11 @@ def create_app(db_path=DEFAULT_DB_PATH):
     def ingest(body: IngestRequest, agent: Annotated[str, Depends(current_agent)]):
         count = db.insert_events(agent, body.events)
         return {"accepted": count}
+
+
+    @app.get("/api/events", dependencies=[Depends(check_login)])
+    def events(search: Annotated[EventSearch, Query()]):
+        total, found = db.search_events(search)
+        return {"total": total, "events": found}
 
     return app
