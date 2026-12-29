@@ -1,0 +1,27 @@
+title: Login from a public IP
+id: 77dad368-8bdb-48e3-aa2e-c14e2a61667a
+status: experimental
+description: Successful login from an address outside the local network.
+author: Dmytro Oliinyk
+date: 2026-12-29
+tags:
+    - attack.t1078
+logsource:
+    product: homesoc
+detection:
+    selection:
+        event_type: auth_success
+    no_ip:
+        src_ip: null
+    local:
+        src_ip|cidr:
+            - 10.0.0.0/8
+            - 172.16.0.0/12
+            - 192.168.0.0/16
+            - 169.254.0.0/16
+            - 127.0.0.0/8
+            - ::1/128
+            - fe80::/10
+            - fc00::/7
+    condition: selection and not no_ip and not local
+level: high

@@ -1,0 +1,16 @@
+title: User added to Administrators
+id: e0668e33-f9c3-4c22-9286-68f006ef5e18
+status: experimental
+description: S-1-5-32-544 is the SID of the local Administrators group, it is the same in every language.
+author: Dmytro Oliinyk
+date: 2026-12-29
+tags:
+    - attack.t1098.007
+logsource:
+    product: homesoc
+detection:
+    selection:
+        event_type: group_member_added
+        raw|contains: "'TargetSid'>S-1-5-32-544<"
+    condition: selection
+level: high

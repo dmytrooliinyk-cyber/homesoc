@@ -1,0 +1,16 @@
+title: Password hashes opened with sudo
+id: 61154499-a62b-4d1a-b8e2-523da5f961af
+status: experimental
+description: /etc/shadow keeps password hashes, normal work almost never needs it.
+author: Dmytro Oliinyk
+date: 2026-12-29
+tags:
+    - attack.t1003.008
+logsource:
+    product: homesoc
+detection:
+    selection:
+        event_type: sudo
+        raw|contains: /etc/shadow
+    condition: selection
+level: high

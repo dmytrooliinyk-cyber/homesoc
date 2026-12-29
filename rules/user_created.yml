@@ -1,0 +1,15 @@
+title: New local user
+id: e598881e-07c9-4223-9532-c86baf517689
+status: experimental
+description: Somebody created a user account on Windows.
+author: Dmytro Oliinyk
+date: 2026-12-29
+tags:
+    - attack.t1136.001
+logsource:
+    product: homesoc
+detection:
+    selection:
+        event_type: user_created
+    condition: selection
+level: medium

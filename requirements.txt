@@ -1,2 +1,4 @@
 fastapi>=0.115
 uvicorn>=0.32
+pysigma>=2.4
+pysigma-backend-sqlite>=2.4

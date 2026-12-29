@@ -1,0 +1,16 @@
+title: Root login over SSH
+id: 684aae7c-279f-4630-98a0-d07fe17a7741
+status: experimental
+description: Root should not log in directly, only through sudo.
+author: Dmytro Oliinyk
+date: 2026-12-29
+tags:
+    - attack.t1078.003
+logsource:
+    product: homesoc
+detection:
+    selection:
+        event_type: auth_success
+        username: root
+    condition: selection
+level: high

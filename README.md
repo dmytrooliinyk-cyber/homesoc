@@ -8,7 +8,8 @@ side: how logs get into a SIEM and turn into alerts.
 Work in progress. Two agents collect logs: one reads auth.log in WSL (sshd and
 sudo), the other reads the Windows Security log (logons, new users, group
 changes). The server checks the agent's API key and saves events to SQLite, where
-I can search them. Next is detection with Sigma rules.
+I can search them. Every 30 seconds it checks new events with Sigma rules and
+creates alerts. Next is correlation, so one attack gives one alert.
 
 ## Run
 
@@ -47,6 +48,22 @@ Open this in a browser and log in as `admin` with the password from
 Filters are `since`, `until`, `host`, `user`, `ip` and `event_type`. Time needs a
 timezone, for example `2026-12-21T10:00:00Z`. Use `limit` and `offset` to get
 the next page.
+## Detection
+
+Rules are in `rules/`, one YAML file per rule. pySigma turns them into SQLite
+queries when the server starts, so restart it after changing a rule. They use my
+own field names (`event_type`, `username`, `src_ip`, `raw`), so rules from the
+SigmaHQ repo won't work here without changes.
+
+| Rule | Level |
+| --- | --- |
+| New local user | medium |
+| User added to Administrators | high |
+| Root login over SSH | high |
+| Login from a public IP | high |
+| Password hashes opened with sudo | high |
+
+Alerts are at http://127.0.0.1:8000/api/alerts, with the same login as search.
 
 ## Tests
 
