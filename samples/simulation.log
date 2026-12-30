@@ -1,0 +1,31 @@
+2026-12-30T15:53:08.340128+03:00 ubuntu sshd[1054]: Failed password for anna from 127.0.0.66 port 46881 ssh2
+2026-12-30T15:53:12.123903+03:00 ubuntu sshd[1492]: Failed password for anna from 127.0.0.66 port 38753 ssh2
+2026-12-30T15:53:15.255388+03:00 ubuntu sshd[1732]: Failed password for anna from 127.0.0.66 port 41505 ssh2
+2026-12-30T15:53:19.047902+03:00 ubuntu sshd[1851]: Failed password for anna from 127.0.0.66 port 50471 ssh2
+2026-12-30T15:53:22.732517+03:00 ubuntu sshd[1855]: Failed password for anna from 127.0.0.66 port 44179 ssh2
+2026-12-30T15:53:26.193757+03:00 ubuntu sshd[2008]: Failed password for anna from 127.0.0.66 port 47825 ssh2
+2026-12-30T15:53:29.531124+03:00 ubuntu sshd[2012]: Failed password for anna from 127.0.0.66 port 44737 ssh2
+2026-12-30T15:53:31.659544+03:00 ubuntu sshd[2016]: Failed password for anna from 127.0.0.66 port 59085 ssh2
+2026-12-30T15:53:35.130271+03:00 ubuntu sshd[2026]: Failed password for anna from 127.0.0.66 port 41025 ssh2
+2026-12-30T15:53:39.131922+03:00 ubuntu sshd[2148]: Failed password for anna from 127.0.0.66 port 60535 ssh2
+2026-12-30T15:53:42.604246+03:00 ubuntu sshd[2183]: Failed password for anna from 127.0.0.66 port 46567 ssh2
+2026-12-30T15:53:46.076424+03:00 ubuntu sshd[2187]: Failed password for anna from 127.0.0.66 port 57857 ssh2
+2026-12-30T15:53:50.050934+03:00 ubuntu sshd[2191]: Failed password for invalid user admin from 127.0.0.67 port 42417 ssh2
+2026-12-30T15:53:52.368498+03:00 ubuntu sshd[2195]: Failed password for invalid user test from 127.0.0.67 port 45687 ssh2
+2026-12-30T15:53:54.476440+03:00 ubuntu sshd[2199]: Failed password for invalid user oracle from 127.0.0.67 port 42155 ssh2
+2026-12-30T15:53:56.829576+03:00 ubuntu sshd[2203]: Failed password for invalid user git from 127.0.0.67 port 39057 ssh2
+2026-12-30T15:54:00.846175+03:00 ubuntu sshd[2207]: Failed password for backup from 127.0.0.67 port 41059 ssh2
+2026-12-30T15:54:04.088707+03:00 ubuntu sshd[2211]: Failed password for invalid user ubuntu from 127.0.0.67 port 58095 ssh2
+2026-12-30T15:54:06.625584+03:00 ubuntu sshd[2366]: Failed password for anna from 127.0.0.68 port 55883 ssh2
+2026-12-30T15:54:09.768550+03:00 ubuntu sshd[2372]: Failed password for anna from 127.0.0.68 port 53593 ssh2
+2026-12-30T15:54:11.778029+03:00 ubuntu sshd[2376]: Failed password for anna from 127.0.0.68 port 60523 ssh2
+2026-12-30T15:54:14.909049+03:00 ubuntu sshd[2382]: Failed password for anna from 127.0.0.68 port 34643 ssh2
+2026-12-30T15:54:17.715879+03:00 ubuntu sshd[2386]: Failed password for anna from 127.0.0.68 port 39531 ssh2
+2026-12-30T15:54:20.862044+03:00 ubuntu sshd[2390]: Failed password for anna from 127.0.0.68 port 39069 ssh2
+2026-12-30T15:54:24.862912+03:00 ubuntu sshd[2396]: Failed password for anna from 127.0.0.68 port 38171 ssh2
+2026-12-30T15:54:28.350685+03:00 ubuntu sshd[2400]: Failed password for anna from 127.0.0.68 port 33845 ssh2
+2026-12-30T15:54:32.339434+03:00 ubuntu sshd[2404]: Failed password for anna from 127.0.0.68 port 41213 ssh2
+2026-12-30T15:54:35.477056+03:00 ubuntu sshd[2408]: Failed password for anna from 127.0.0.68 port 52975 ssh2
+2026-12-30T15:54:38.798097+03:00 ubuntu sshd[2414]: Failed password for anna from 127.0.0.68 port 35279 ssh2
+2026-12-30T15:54:40.586082+03:00 ubuntu sshd[2418]: Accepted password for anna from 127.0.0.68 port 60721 ssh2
+2026-12-30T15:54:41.043635+03:00 ubuntu sudo:     root : TTY=pts/0 ; PWD=/root ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow

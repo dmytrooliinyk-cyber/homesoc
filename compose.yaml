@@ -1,0 +1,14 @@
+services:
+  server:
+    build: .
+    ports:
+      - "${HOMESOC_BIND:-127.0.0.1}:8000:8000"
+    environment:
+      HOMESOC_PASSWORD: ${HOMESOC_PASSWORD:?set it in .env}
+    volumes:
+      - data:/app/data
+      - ./whitelist.txt:/app/whitelist.txt:ro
+    restart: unless-stopped
+
+volumes:
+  data:
