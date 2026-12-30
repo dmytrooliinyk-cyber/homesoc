@@ -69,3 +69,13 @@ def test_sudo(msg, event_type):
 )
 def test_other_lines_are_skipped(line):
     assert parse_line(line) == []
+
+
+
+
+def test_new_openssh_name():
+    line = "2026-12-30T15:00:00+01:00 web01 sshd-session[812]: "
+    line += "Failed password for anna from 203.0.113.7 port 5000 ssh2"
+    events = parse_line(line)
+    assert len(events) == 1
+    assert events[0]["src_ip"] == "203.0.113.7"

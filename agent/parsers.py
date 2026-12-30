@@ -35,7 +35,7 @@ def parse_sudo(msg):
     return None
 
 
-PARSERS = {"sshd": parse_sshd, "sudo": parse_sudo}
+PARSERS = {"sshd": parse_sshd, "sshd-session": parse_sshd, "sudo": parse_sudo}
 
 def parse_line(line):
     line = line.strip()
