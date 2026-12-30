@@ -20,14 +20,16 @@ def save_state(path, state):
     tmp.replace(path)
 
 
-def post(url, key, events):
-    req = urllib.request.Request(
-        url + "/api/ingest",
-        data=json.dumps({"events": events}).encode(),
-        headers={"X-API-Key": key, "Content-Type": "application/json"},
-    )
+def request(url, key, body=None):
+    data = json.dumps(body).encode() if body is not None else None
+    headers = {"X-API-Key": key, "Content-Type": "application/json"}
+    req = urllib.request.Request(url, data=data, headers=headers)
     with urllib.request.urlopen(req, timeout=10) as resp:
-        return json.load(resp)["accepted"]
+        return json.load(resp)
+
+
+def post(url, key, events):
+    return request(url + "/api/ingest", key, {"events": events})["accepted"]
 
 def send(url, key, events):
     accepted = 0

@@ -1,25 +1,24 @@
 import asyncio
 import logging
-import os
-import secrets
 from contextlib import asynccontextmanager
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from pydantic import BaseModel, ConfigDict, Field
 
 from server.agents import AgentStore
+from server.blocks import BlockStore
 from server.db import DEFAULT_DB_PATH, Database
 from server.detect import Detector
+from server.login import check_login
 from server.models import EventIn, EventSearch
+from server.pages import router
 
 CHECK_EVERY = 30
 
 log = logging.getLogger("uvicorn.error")
-basic = HTTPBasic()
 
 
 class IngestRequest(BaseModel):
@@ -27,14 +26,9 @@ class IngestRequest(BaseModel):
     events: list[EventIn] = Field(min_length=1, max_length=500)
 
 
-def check_login(login: Annotated[HTTPBasicCredentials, Depends(basic)]):
-    password = os.getenv("HOMESOC_PASSWORD")
-    if not password:
-        raise HTTPException(503, "HOMESOC_PASSWORD is not set")
+class AppliedBlocks(BaseModel):
+    ips: list[str] = Field(max_length=10000)
 
-    given = f"{login.username}:{login.password}".encode()
-    if not secrets.compare_digest(given, f"admin:{password}".encode()):
-        raise HTTPException(401, "wrong login", headers={"WWW-Authenticate": "Basic"})
 
 async def watch(detector):
     while True:
@@ -54,6 +48,9 @@ def create_app(db_path=DEFAULT_DB_PATH):
     agents.init()
     detector = Detector(db)
     detector.init()
+    blocks = BlockStore(db)
+    blocks.init()
+
     @asynccontextmanager
     async def lifespan(app):
         task = asyncio.create_task(watch(detector))
@@ -64,6 +61,9 @@ def create_app(db_path=DEFAULT_DB_PATH):
     app.state.db = db
     app.state.agents = agents
     app.state.detector = detector
+    app.state.blocks = blocks
+    app.include_router(router)
+
     @app.exception_handler(RequestValidationError)
     def bad_data(request, exc):
         errors = [{"where": ascii(e["loc"]), "msg": e["msg"]} for e in exc.errors()]
@@ -76,6 +76,7 @@ def create_app(db_path=DEFAULT_DB_PATH):
         if name is None:
             raise HTTPException(401, "invalid or missing API key")
         return name
+
     @app.get("/health")
     def health():
         return {"status": "ok"}
@@ -84,6 +85,7 @@ def create_app(db_path=DEFAULT_DB_PATH):
     def ingest(body: IngestRequest, agent: Annotated[str, Depends(current_agent)]):
         count = db.insert_events(agent, body.events)
         return {"accepted": count}
+
     @app.get("/api/events", dependencies=[Depends(check_login)])
     def events(search: Annotated[EventSearch, Query()]):
         total, found = db.search_events(search)
@@ -92,4 +94,14 @@ def create_app(db_path=DEFAULT_DB_PATH):
     @app.get("/api/alerts", dependencies=[Depends(check_login)])
     def alerts(limit: Annotated[int, Query(ge=1, le=500)] = 100):
         return {"alerts": detector.recent_alerts(limit)}
+
+    @app.get("/api/blocks")
+    def wanted_blocks(agent: Annotated[str, Depends(current_agent)]):
+        return {"ips": blocks.wanted(agent)}
+
+    @app.post("/api/blocks")
+    def applied_blocks(body: AppliedBlocks, agent: Annotated[str, Depends(current_agent)]):
+        blocks.set_applied(agent, body.ips)
+        return {"status": "ok"}
+
     return app

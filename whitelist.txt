@@ -1,0 +1,3 @@
+# these addresses are never blocked, add your router and your own PC
+127.0.0.1
+::1

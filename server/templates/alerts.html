@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block main %}
+<h2>Alerts</h2>
+<a href="/">Open</a> | <a href="/?show=all">All</a>
+
+<div hx-get="/?show={{ 'all' if show == 'all' else 'open' }}" hx-trigger="every 10s">
+{% include "alert_table.html" %}
+</div>
+{% endblock %}

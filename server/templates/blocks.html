@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block main %}
+<h2>Blocked IPs</h2>
+<div hx-get="/blocks" hx-trigger="every 5s">
+<table>
+  <tr><th>Added (UTC)</th><th>IP</th><th>Agent</th><th>State</th><th></th></tr>
+  {% for b in blocks %}
+  <tr>
+    <td>{{ b.created_at | time }}</td>
+    <td>{{ b.ip }}</td>
+    <td>{{ b.agent }}</td>
+    {% if b.wanted %}
+    <td>{{ "blocked" if b.applied else "waiting for agent" }}</td>
+    <td><button hx-post="/blocks/{{ b.id }}/remove">Unblock</button></td>
+    {% else %}
+    <td>removing</td>
+    <td></td>
+    {% endif %}
+  </tr>
+  {% else %}
+  <tr><td colspan="5">Nothing is blocked</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block main %}
+<h2>Upload a log</h2>
+<p>
+  Linux auth.log, or a Windows Security log saved from Event Viewer (.evtx or .xml), up to 30 MB.
+  The file is read on this server and is not sent anywhere else.
+</p>
+<form hx-post="/upload" hx-encoding="multipart/form-data">
+  <input type="file" name="file" required>
+  <button>Check</button>
+</form>
+
+{% if message %}<p class="message">{{ message }}</p>{% endif %}
+{% if alerts is not none %}
+{% include "alert_table.html" %}
+{% endif %}
+{% endblock %}

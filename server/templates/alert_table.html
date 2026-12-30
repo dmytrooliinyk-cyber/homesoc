@@ -1,0 +1,15 @@
+<table>
+  <tr><th>Time (UTC)</th><th>Level</th><th>Alert</th><th>Host</th><th>IP</th><th>Status</th></tr>
+  {% for a in alerts %}
+  <tr>
+    <td>{{ a.ts | time }}</td>
+    <td class="{{ a.level }}">{{ a.level }}</td>
+    <td><a href="/alerts/{{ a.id }}">{{ a.title }}</a><br><small>{{ a.details or a.username or "" }}</small></td>
+    <td>{{ a.host }}<br><small>{{ a.agent }}</small></td>
+    <td>{{ a.src_ip or "" }}</td>
+    <td>{{ a.status }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6">No alerts</td></tr>
+  {% endfor %}
+</table>

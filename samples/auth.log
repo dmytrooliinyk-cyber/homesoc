@@ -1,0 +1,16 @@
+Dec 14 03:12:02 web01 sshd[2101]: Failed password for invalid user admin from 203.0.113.7 port 51000 ssh2
+Dec 14 03:12:06 web01 sshd[2102]: Failed password for invalid user test from 203.0.113.7 port 51013 ssh2
+Dec 14 03:12:10 web01 sshd[2103]: Failed password for invalid user oracle from 203.0.113.7 port 51026 ssh2
+Dec 14 03:12:14 web01 sshd[2104]: Failed password for anna from 203.0.113.7 port 51039 ssh2
+Dec 14 03:12:18 web01 sshd[2105]: Failed password for anna from 203.0.113.7 port 51052 ssh2
+Dec 14 03:12:22 web01 sshd[2106]: Failed password for anna from 203.0.113.7 port 51065 ssh2
+Dec 14 03:12:26 web01 sshd[2107]: Failed password for anna from 203.0.113.7 port 51078 ssh2
+Dec 14 03:12:30 web01 sshd[2108]: Failed password for anna from 203.0.113.7 port 51091 ssh2
+Dec 14 03:12:34 web01 sshd[2109]: Failed password for anna from 203.0.113.7 port 51104 ssh2
+Dec 14 03:12:38 web01 sshd[2110]: Failed password for anna from 203.0.113.7 port 51117 ssh2
+Dec 14 03:12:42 web01 sshd[2111]: Failed password for anna from 203.0.113.7 port 51130 ssh2
+Dec 14 03:12:46 web01 sshd[2112]: Failed password for anna from 203.0.113.7 port 51143 ssh2
+Dec 14 03:13:05 web01 sshd[2114]: Accepted password for anna from 203.0.113.7 port 51190 ssh2
+Dec 14 03:14:40 web01 sudo:     anna : TTY=pts/0 ; PWD=/home/anna ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow
+Dec 14 08:30:11 web01 sshd[2290]: Failed password for piotr from 192.168.1.20 port 50112 ssh2
+Dec 14 08:30:19 web01 sshd[2290]: Accepted password for piotr from 192.168.1.20 port 50112 ssh2

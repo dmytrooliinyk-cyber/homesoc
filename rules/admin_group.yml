@@ -11,6 +11,8 @@ logsource:
 detection:
     selection:
         event_type: group_member_added
-        raw|contains: "'TargetSid'>S-1-5-32-544<"
+        raw|contains:
+            - "'TargetSid'>S-1-5-32-544<"
+            - '"TargetSid">S-1-5-32-544<'
     condition: selection
 level: high

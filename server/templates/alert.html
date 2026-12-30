@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block main %}
+<h2>{{ alert.title }}</h2>
+{% if message %}<p class="message">{{ message }}</p>{% endif %}
+
+<p>
+  <span class="{{ alert.level }}">{{ alert.level }}</span>,
+  host {{ alert.host }}{% if alert.src_ip %}, IP {{ alert.src_ip }}{% endif %}
+  {% if alert.details %}<br>{{ alert.details }}{% endif %}
+</p>
+
+{% if alert.src_ip and not from_file %}
+<button hx-post="/alerts/{{ alert.id }}/block" hx-confirm="Block {{ alert.src_ip }} on {{ alert.host }}?">
+  Block {{ alert.src_ip }}
+</button>
+{% endif %}
+
+<form hx-post="/alerts/{{ alert.id }}">
+  <p>
+    Status
+    <select name="status">
+      {% for s in statuses %}
+      <option {% if s == alert.status %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+  </p>
+  <textarea name="comment" maxlength="5000" placeholder="What did you find?">{{ alert.comment }}</textarea>
+  <p><button>Save</button></p>
+</form>
+
+<h3>Events</h3>
+{% include "events.html" %}
+{% endblock %}

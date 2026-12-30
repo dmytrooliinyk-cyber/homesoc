@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block main %}
+<h2>Search</h2>
+<form>
+  <input name="user" placeholder="user" value="{{ form.user }}">
+  <input name="ip" placeholder="IP" value="{{ form.ip }}">
+  <input name="host" placeholder="host" value="{{ form.host }}">
+  <select name="event_type">
+    <option value="">any type</option>
+    {% for t in types %}
+    <option {% if t == form.event_type %}selected{% endif %}>{{ t }}</option>
+    {% endfor %}
+  </select>
+  <br><br>
+  <input name="since" placeholder="since 2026-12-21T10:00Z" size="25" value="{{ form.since }}">
+  <input name="until" placeholder="until 2026-12-21T12:00Z" size="25" value="{{ form.until }}">
+  <button>Search</button>
+</form>
+
+{% if error %}
+<p class="message">{{ error }}</p>
+{% else %}
+<p>Found: {{ total }}</p>
+{% include "events.html" %}
+{% if next < total %}
+<p><a href="{{ request.url.include_query_params(offset=next) }}">Next page</a></p>
+{% endif %}
+{% endif %}
+{% endblock %}

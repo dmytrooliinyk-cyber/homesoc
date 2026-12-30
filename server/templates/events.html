@@ -1,0 +1,12 @@
+<table>
+  <tr><th>Time (UTC)</th><th>Type</th><th>Host</th><th>User</th><th>IP</th></tr>
+  {% for e in events %}
+  <tr>
+    <td>{{ e.ts | time }}</td>
+    <td>{{ e.event_type }}<details><summary>raw</summary><pre>{{ e.raw }}</pre></details></td>
+    <td>{{ e.host }}</td>
+    <td>{{ e.username or "" }}</td>
+    <td>{{ e.src_ip or "" }}</td>
+  </tr>
+  {% endfor %}
+</table>
